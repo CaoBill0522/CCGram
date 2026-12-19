@@ -1,0 +1,5 @@
+framework module CCGramCalls {
+  umbrella header "CCGramCalls.h"
+  export *
+  module * { export * }
+}

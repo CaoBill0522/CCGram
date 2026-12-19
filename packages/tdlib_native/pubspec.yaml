@@ -1,0 +1,21 @@
+name: tdlib_native
+description: Bundles TDLib (tdjson) for iOS (prebuilt framework) and Android (libtdjson.so) and exposes its C entry points to Dart FFI.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+  flutter: '>=3.44.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+flutter:
+  plugin:
+    platforms:
+      ios:
+        pluginClass: TdlibNativePlugin
+      android:
+        package: dev.ccgram.tdlib_native
+        pluginClass: TdlibNativePlugin

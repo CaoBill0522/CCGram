@@ -1,0 +1,3 @@
+#include "Generated.xcconfig"
+// Who signs the app: ios/Flutter/Signing.xcconfig, which each developer makes (README.md).
+#include? "Signing.xcconfig"

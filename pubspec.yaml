@@ -1,0 +1,52 @@
+name: ccgram
+description: "A new Flutter project."
+publish_to: 'none'
+version: 1.1.0+4
+
+environment:
+  sdk: ^3.13.5
+
+dependencies:
+  crypto: ^3.0.8
+  cupertino_http: ^3.1.1
+  dlibphonenumber: ^1.1.76
+  ffi: ^2.2.0
+  file_picker: ^13.3.3
+  flutter:
+    sdk: flutter
+  flutter_local_notifications: ^23.0.2
+  flutter_localizations:
+    sdk: flutter
+  flutter_secure_storage: ^11.2.0
+  gal: ^3.0.1
+  http: ^1.6.0
+  image: ^4.13.1
+  image_picker: ^1.2.4
+  just_audio: ^0.10.6
+  lottie: ^3.8.2
+  path_provider: ^2.1.6
+  photo_manager: ^3.12.0
+  photo_manager_image_provider: ^2.2.0
+  qr_flutter: ^4.1.0
+  record: ^7.2.0
+  scrollable_positioned_list: ^0.3.8
+  share_plus: ^13.3.1
+  shared_preferences: ^2.5.6
+  tdlib_native:
+    path: packages/tdlib_native
+  url_launcher: ^6.3.3
+  video_player: ^2.14.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  # Local secrets, bundled so every way of launching the app has them. Gitignored;
+  # copy config.example.json to config.json before the first build.
+  assets:
+    - config.json
+    - assets/brand/
+    - assets/brand/icons/

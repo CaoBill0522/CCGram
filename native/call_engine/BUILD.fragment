@@ -1,0 +1,78 @@
+
+# ---- CCGram call engine (appended by CCGram's tool/build_call_engine.sh) ----
+# tgcalls with CCGram's own Objective-C face instead of Telegram-iOS's wrapper
+# (Sources/**), which is GPL and pulls in MtProtoKit and TDLib.
+
+load("@build_bazel_rules_apple//apple:apple.bzl", "apple_xcframework")
+
+objc_library(
+    name = "CCGramCallEngineLib",
+    srcs = [s for s in sources if not s.startswith("Sources/")] + [
+        "ccgram/CCGramCallEngine.mm",
+    ],
+    hdrs = ["ccgram/CCGramCallEngine.h"],
+    copts = [
+        "-I{}/tgcalls/tgcalls".format(package_name()),
+        "-Ithird-party/webrtc/webrtc",
+        "-Ithird-party/webrtc/dependencies",
+        "-Ithird-party/webrtc/webrtc/sdk/objc",
+        "-Ithird-party/webrtc/webrtc/sdk/objc/base",
+        "-Ithird-party/webrtc/webrtc/sdk/objc/components/renderer/metal",
+        "-Ithird-party/webrtc/webrtc/sdk/objc/components/renderer/opengl",
+        "-Ithird-party/webrtc/webrtc/sdk/objc/components/video_codec",
+        "-Ithird-party/libyuv",
+        "-Ithird-party/webrtc/webrtc/sdk/objc/api/video_codec",
+        "-Ithird-party/webrtc/absl",
+        "-DWEBRTC_IOS",
+        "-DWEBRTC_MAC",
+        "-DWEBRTC_POSIX",
+        "-DRTC_ENABLE_VP9",
+        "-DTGVOIP_NAMESPACE=tgvoip_webrtc",
+        "-std=c++17",
+        "-w",
+    ] + optimization_flags,
+    includes = ["ccgram"],
+    deps = [
+        "//third-party/webrtc",
+        "//third-party/webrtc:webrtc_objc",
+        "//third-party/boringssl:crypto",
+        "//third-party/boringssl:ssl",
+        "//third-party/ogg:ogg",
+        "//third-party/opusfile:opusfile",
+        "//submodules/ffmpeg:ffmpeg",
+        "//third-party/rnnoise:rnnoise",
+        "//third-party/libyuv",
+        "//third-party/wamr:wamr",
+    ],
+    sdk_frameworks = [
+        "Foundation",
+        "UIKit",
+        "AudioToolbox",
+        "VideoToolbox",
+        "CoreTelephony",
+        "CoreMedia",
+        "GLKit",
+        "AVFoundation",
+    ],
+    sdk_dylibs = ["libz"],
+)
+
+# A dynamic framework: tgcalls is LGPL, and keeping it in a library of its own
+# is what lets it be replaced without the rest of the app.
+apple_xcframework(
+    name = "CCGramCalls",
+    bundle_id = "dev.ccgram.calls",
+    bundle_name = "CCGramCalls",
+    # Only CCGram's own two classes are visible from outside. The framework carries
+    # its own BoringSSL; left exported, the app's TDLib (which brings OpenSSL) binds
+    # some of its crypto calls to it and dies on the first hash.
+    exported_symbols_lists = ["ccgram/exported_symbols.txt"],
+    infoplists = ["ccgram/Info.plist"],
+    ios = {
+        "device": ["arm64"],
+        "simulator": ["arm64"],
+    },
+    minimum_os_versions = {"ios": "15.0"},
+    public_hdrs = ["ccgram/CCGramCallEngine.h"],
+    deps = [":CCGramCallEngineLib"],
+)

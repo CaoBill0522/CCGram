@@ -1,0 +1,9 @@
+/* Why CCGram asks for each permission, in this language. Info.plist holds the Simplified Chinese fallback. */
+
+"NSCameraUsageDescription" = "用於視訊通話、拍攝要傳送的照片和錄製影片訊息";
+"NSMicrophoneUsageDescription" = "用於語音通話、錄製語音訊息和有聲音的影片";
+"NSPhotoLibraryAddUsageDescription" = "用於把聊天中的照片和影片儲存到相簿";
+"NSPhotoLibraryUsageDescription" = "用於選擇要傳送的照片和影片";
+"NSSpeechRecognitionUsageDescription" = "用於把語音訊息轉成文字";
+"NSLocationWhenInUseUsageDescription" = "用於在聊天中傳送你的位置";
+"NSFaceIDUsageDescription" = "用於小程式要求的 Face ID 驗證";
